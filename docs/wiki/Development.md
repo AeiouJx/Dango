@@ -11,7 +11,7 @@
 | Fabric Loader | 0.18.4 | `fabric.mod.json` 依赖 `>=0.18.0` |
 | Fabric API | `0.141.7+1.21.11` | 只直接用了生命周期事件，其余为将来预留 |
 
-> **为什么 Loom 固定在 1.15.5？** 更新的 Loom（1.20.x 起）要求 Gradle 运行在 JDK 25 上。1.21.11 的游戏代码目标仍是 Java 21，为了整个工具链统一在 JDK 21，这里选用与 1.21.11 配套的 Loom 1.15.5。升级到 26.x 等新版本时再按 [version-upgrade.md](version-upgrade.md) 调整。
+> **为什么 Loom 固定在 1.15.5？** 更新的 Loom（1.20.x 起）要求 Gradle 运行在 JDK 25 上。1.21.11 的游戏代码目标仍是 Java 21，为了整个工具链统一在 JDK 21，这里选用与 1.21.11 配套的 Loom 1.15.5。升级到 26.x 等新版本时再按 [Version-Upgrade.md](Version-Upgrade.md) 调整。
 
 设置 `JAVA_HOME` 后使用 wrapper：
 
@@ -34,7 +34,7 @@ export JAVA_HOME="<JDK21_HOME>"    # 指向 JDK 21 安装目录
 - 首次构建 Loom 需要下载并映射 Minecraft，耗时较长；之后会复用 `~/.gradle/caches/fabric-loom`。
 - `gradlew genSources` 生成反编译源码，配合 IDE 查看 1.21.11 的 Yarn 名称；IDE 里也可以直接看 Loom 挂载的源码。
 - 构建/运行目录必须在 **纯 ASCII 路径** 下（避免中文、空格或过深目录）。
-- `gradlew publishToMavenLocal` 会把 Dango 发布到本地 Maven，供独立插件工程依赖（见 [plugin-api.md](plugin-api.md)）。
+- `gradlew publishToMavenLocal` 会把 Dango 发布到本地 Maven，供独立插件工程依赖（见 [Plugin-API.md](Plugin-API.md)）。
 - 如果 Gradle 发行包下载慢，可把 `gradle/wrapper/gradle-wrapper.properties` 的 `distributionUrl` 换成国内镜像；注意保留原始官方地址的注释，避免提交时误改。
 
 ## 2. 分支与提交
@@ -44,13 +44,13 @@ export JAVA_HOME="<JDK21_HOME>"    # 指向 JDK 21 安装目录
 | `main` | 对外 `README.md`、内部 `docs/`、通用配置（`.gitignore` 等）。不放某一游戏版本的源码；**只放经过审核的干净内容** |
 | `1.21.11` | Minecraft 1.21.11 的完整实现（**主线分支**，功能分支测试、审核后合并到这里） |
 | `feat/<功能>`、`fix/<问题>`、`test/<主题>`、`docs/<主题>` | 从 `1.21.11` 切出的临时分支，一次一件事 |
-| 以后的新版本分支（如 `26.x`） | 从 `main` 拉出后按 [version-upgrade.md](version-upgrade.md) 适配 |
+| 以后的新版本分支（如 `26.x`） | 从 `main` 拉出后按 [Version-Upgrade.md](Version-Upgrade.md) 适配 |
 
-- 每个新功能模块从 `1.21.11` 切 `feat/<功能>` 分支开发，测试通过并审核后再 `git merge --no-ff` 合并回 `1.21.11` 并删除分支；完整流程与审核清单见 [workflow.md](workflow.md)。
-- 根目录 `README.md` 只用于对外展示（功能、构建、使用）；开发设计、流程、参考文档放在 `docs/`，入口是 [INDEX.md](INDEX.md)。
+- 每个新功能模块从 `1.21.11` 切 `feat/<功能>` 分支开发，测试通过并审核后再 `git merge --no-ff` 合并回 `1.21.11` 并删除分支；完整流程与审核清单见 [Workflow.md](Workflow.md)。
+- 根目录 `README.md` 只用于对外展示（功能、构建、使用）；开发设计、流程、参考文档放在 `docs/`，入口是 [index.md](index.md)。
 - 提交信息采用 Conventional Commits 风格，中文描述可以：`feat(module): 新增自动进食`、`fix(gui): 修复设置面板滑块越界`、`docs: 补充插件开发文档`、`chore: 更新 Yarn 映射到 build.6`。
 - 一次提交只做一件事；功能模块按「模块 + 语言 + 测试 + 文档」在同一个功能分支提交。
-- 提交前必须跑 `gradlew test build`（先过单测再打包）；涉及游戏内表现的功能另按 [testing.md](testing.md) 跑 `runClient` 人工验证。
+- 提交前必须跑 `gradlew test build`（先过单测再打包）；涉及游戏内表现的功能另按 [Testing.md](Testing.md) 跑 `runClient` 人工验证。
 
 ## 3. 代码约定
 
@@ -170,7 +170,7 @@ public final class AutoEatModule extends Module {
 1. 在 `event/events/` 新建 `PacketEvent`（方向、包对象、可取消）；
 2. 新建 `ClientConnectionMixin` 注入 `ChannelHandlerContext` 的收发方法（参考 Meteor 的 `ClientConnectionMixin`），转发到 `DangoClient.EVENTS.post(...)`；
 3. 在 `dango.mixins.json` 的 `client` 数组注册；
-4. 同步更新 [architecture.md](architecture.md) 的 Mixin 一览表。
+4. 同步更新 [Architecture.md](Architecture.md) 的 Mixin 一览表。
 
 排查 Mixin 是否生效：启动日志里搜 `dango.mixins.json`，或设置 JVM 参数 `-Dmixin.debug.export=true`（`build.gradle` 的 `loom { runs { client { vmArg ... } } }`）导出改写后的字节码。
 

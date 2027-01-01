@@ -47,6 +47,6 @@ src/main/java/meteordevelopment/meteorclient/
 
 ## 对 Dango 的启示
 
-- 插件 API 保持"独立工程 `modCompileOnly` 依赖 + Fabric 入口点发现"（已在 `docs/plugin-api.md` 落地）；
+- 插件 API 保持"独立工程 `modCompileOnly` 依赖 + Fabric 入口点发现"（已在 `docs/wiki/Plugin-API.md` 落地）；
 - 后续做 `PacketEvent`、3D 渲染、`RotationUtils`、`Baritone 集成` 时，直接参考对应 Mixin 与工具类的 1.21.11 写法，节省踩签名的时间；
 - 插件发现/加载异常要隔离（Meteor 的 `AddonManager` 对坏插件也是记录日志继续启动），Dango 已在 `Addons` 中实现。

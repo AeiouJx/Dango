@@ -50,13 +50,13 @@
 ## 阶段 5：插件化与多版本
 
 - [ ] 把地图画/投影打印/自动补给等大型功能拆成独立插件工程，验证插件 API 稳定性
-- [ ] 发布插件模板仓库（`DangoAddonTemplate`，即 `docs/plugin-api.md` 的示例）
+- [ ] 发布插件模板仓库（`DangoAddonTemplate`，即 `docs/wiki/Plugin-API.md` 的示例）
 - [ ] 新 Minecraft 版本分支（26.x）与 CI（`gradlew build` + 自动发布 jar）
 - [ ] 插件索引页（本仓库 `docs/references/README.md` 或独立 wiki）
 
 ## 优先级建议
 
 1. 先做「阶段 2 的网络包事件 + 物品使用封装」——自动进食、自动工具、自动图腾都靠它；
-2. 第一批模块先做 **AutoEat、AutoTool、AutoTotem、AutoWalk** 四个高频刚需，每个都在独立分支开发（见 [workflow.md](workflow.md)）、单独跑测试与 `runClient` 验证后再合并；
+2. 第一批模块先做 **AutoEat、AutoTool、AutoTotem、AutoWalk** 四个高频刚需，每个都在独立分支开发（见 [Workflow.md](Workflow.md)）、单独跑测试与 `runClient` 验证后再合并；
 3. 渲染类模块等世界渲染事件稳定后再批量做；
 4. 任何功能只要开始依赖第三方模组（Baritone/Litematica/Xaero），就考虑放到插件里。

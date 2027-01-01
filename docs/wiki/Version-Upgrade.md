@@ -28,7 +28,7 @@ git switch -c 26.x            # 新版本分支命名用 MC 版本号（如 26.4
 # 修改版本与适配代码，验证通过后提交
 ```
 
-- 架构文档（`docs/architecture.md`、`plugin-api.md` 等）若只涉及某个分支，可在该分支内更新；
+- 架构文档（`docs/wiki/Architecture.md`、`plugin-api.md` 等）若只涉及某个分支，可在该分支内更新；
 - 跨版本通用的文档改进请另开提交到 `main`，再在版本分支合并；
 - 插件要各自发布对应新版本的构建（`depends.dango` 与 `minecraft` 版本范围都要更新）。
 

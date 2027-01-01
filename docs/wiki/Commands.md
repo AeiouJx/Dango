@@ -46,7 +46,7 @@ Dango 的命令都在客户端本地解析执行：在聊天栏输入以 `.` 开
 
 - 无参数：输出 `当前语言：<名称> (<代码>)；可用语言：...`。
 - `zh_cn` / `en_us`：切换语言并立即保存配置；不支持的语言会报错且不切换。
-- 语言文件缺失的键会先回退 `en_us`，再回退默认值，详见 [i18n.md](i18n.md)。
+- 语言文件缺失的键会先回退 `en_us`，再回退默认值，详见 [i18n.md](I18n.md)。
 
 ### `.hud`
 
@@ -67,7 +67,7 @@ Dango 的命令都在客户端本地解析执行：在聊天栏输入以 `.` 开
    - `dango.command.<id>.desc`（`.help` 中显示的简介）
    - `dango.command.<id>.usage`（参数提示，可省略）
    - 命令输出与报错所用到的 `dango.command.*` 键
-4. 纯参数解析逻辑抽成无 Minecraft 依赖的方法并补 JUnit 测试；`./gradlew test build` 与 `runClient` 验证后按 [workflow.md](workflow.md) 合并。
+4. 纯参数解析逻辑抽成无 Minecraft 依赖的方法并补 JUnit 测试；`./gradlew test build` 与 `runClient` 验证后按 [Workflow.md](Workflow.md) 合并。
 
 ```java
 public final class PingCommand extends Command {

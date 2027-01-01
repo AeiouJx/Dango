@@ -38,4 +38,4 @@ README 自述：模块注册 200 个、36 个命令、ClickGUI 基本可用；�
 
 - 坚持"源码即真相"：模块状态、设置、配置全部由 Dango 自己管理，配置是明文 JSON；
 - 第三方依赖隔离（stubs / compileOnly），不要把别人的源码复制进主源码树；
-- 依赖工具链版本要与 JDK 匹配（写入 `docs/development.md` 的常见问题）。
+- 依赖工具链版本要与 JDK 匹配（写入 `docs/wiki/Development.md` 的常见问题）。

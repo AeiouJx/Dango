@@ -15,6 +15,10 @@ Dango/
 ├── .editorconfig / .gitattributes / .gitignore
 ├── .github/pull_request_template.md   合并审核勾选模板
 ├── docs/                        内部开发文档（见第 4 节）
+│   ├── wiki/                    主题文档：index.md 入口 + PascalCase 主题页 + _assets/ 资源
+│   ├── references/              参考项目索引与逐项目分析
+│   ├── DEV_LOCAL.template.md    个人本地开发文档模板
+│   └── DEV_LOCAL.md             （忽略提交）本机开发笔记
 └── src/
     ├── main/java/dev/dango/     客户端源码
     ├── main/resources/          模组元数据、Mixin 配置、语言、贴图
@@ -57,16 +61,17 @@ Dango/
 | `dango.mixins.json` | 客户端 Mixin 列表（新增 Mixin 必须同步登记） |
 | `dango.accesswidener` | access widener（访问私有成员的轻量方案） |
 | `assets/dango/lang/zh_cn.json`、`en_us.json` | 语言键值表（两份键集合必须一致，测试会校验） |
-| `assets/dango/textures/gui/` | 界面贴图（当前保留了 `hongmaoshaoxai.jpg` 备用，启动界面已改为文字绘制、不再依赖截图） |
+| `assets/dango/textures/gui/` | 界面贴图（当前保留了 `hongmaoshaoxia.jpg` 备用，启动界面已改为文字绘制、不再依赖截图） |
 
 ## 4. 文档与测试
 
-- `docs/INDEX.md` 是内部文档导航；对外只暴露根 `README.md`。
-- `docs/DEV_LOCAL.md` 只放个人本机信息，已被忽略；项目级说明写入受跟踪的 `docs/*.md`。
+- `docs/wiki/index.md` 是内部文档导航（wiki 结构：`index.md` 入口 + PascalCase 主题页 + `_assets/` 放图片）；对外只暴露根 `README.md`。
+- 参考项目资料放 `docs/references/`，逐项目一篇，索引在 `docs/references/README.md`。
+- `docs/DEV_LOCAL.md` 只放个人本机信息，已被忽略；项目级说明写入受跟踪的 `docs/**/*.md`。
 - `src/test/java/dev/dango/` 按主代码包结构镜像：`event/`（事件总线与事件）、`setting/`（设置序列化）、`render/`（忠告文本）、`resource/`（语言资源一致性）。
 
 ## 5. 分支落点
 
 - 功能代码、资源与测试：从 `1.21.11` 切功能分支开发，审核后合并回 `1.21.11`。
 - 对外 `README.md` 与 `docs/`：最终同步到 `main`，并 cherry-pick 回 `1.21.11`。
-- 流程细节见 [workflow.md](workflow.md)，模块放置与新增步骤见 [development.md](development.md)。
+- 流程细节见 [Workflow.md](Workflow.md)，模块放置与新增步骤见 [Development.md](Development.md)。

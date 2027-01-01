@@ -216,7 +216,7 @@ public final class MyAutoEatModule extends Module {
 
 - `DangoAddon.init(AddonContext)` 在 Dango 启动时调用一次（`CoreAddon` 最先，其后是外部插件），此时还没有进入世界；
 - 想要"进入世界后"做事，用 `ctx.subscribe(TickEvent.class, ...)` 并自行判断 `mc.player != null`；
-- 模块生命周期见 [architecture.md](architecture.md) 第 4 节：启用 → `onActivate` + `tick`；关闭 → 监听取消 + `onDeactivate`；
+- 模块生命周期见 [Architecture.md](Architecture.md) 第 4 节：启用 → `onActivate` + `tick`；关闭 → 监听取消 + `onDeactivate`；
 - 插件没有"卸载"概念：Fabric 模组在客户端进程内一直存在，直到游戏退出。
 
 ## 5. 与 Meteor Addon 的对比

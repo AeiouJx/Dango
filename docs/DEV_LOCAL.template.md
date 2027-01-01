@@ -40,4 +40,4 @@ export JAVA_HOME="<JDK21_HOME>"
 ## 5. 红线提醒
 
 - 本文件永远不要 `git add -f`，也不要粘贴到 Issue/PR/聊天截图。
-- 提交与合并前按 `docs/workflow.md` 的隐私红线逐项检查。
+- 提交与合并前按 `docs/wiki/Workflow.md` 的隐私红线逐项检查。
