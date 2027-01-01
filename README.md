@@ -58,12 +58,12 @@ export JAVA_HOME="<JDK21_HOME>"
 ./gradlew build
 ```
 
-构建产物位于 `build/libs/dango-<version>.jar`（例如 `dango-0.1.0.jar`）。
+构建产物位于 `build/libs/dango-1.21.11-<version>.jar`（例如 `dango-1.21.11-0.1.0.jar`），文件名里的 `1.21.11` 是适配的 Minecraft 版本。
 
 ## 使用
 
 1. 准备 Minecraft 1.21.11 与 Java 21，安装 Fabric Loader（`>=0.18.0`）。
-2. 将 [Fabric API](https://modrinth.com/mod/fabric-api) 和构建出的 `dango-<version>.jar` 放入 `.minecraft/mods/`。
+2. 将 [Fabric API](https://modrinth.com/mod/fabric-api) 和构建出的 `dango-1.21.11-<version>.jar` 放入 `.minecraft/mods/`。
 3. 启动游戏，进入标题画面即可看到背景与客户端生效；按 `右 Shift` 打开 ClickGUI。
 4. 在聊天栏输入 `.help` 查看命令与用法。
 

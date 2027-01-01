@@ -29,7 +29,7 @@ Dango/
 
 | 路径 | 内容 |
 | --- | --- |
-| `.gradle/`、`build/` | Gradle 缓存与构建产物（`build/libs/dango-<version>.jar`） |
+| `.gradle/`、`build/` | Gradle 缓存与构建产物（`build/libs/dango-<mcversion>-<version>.jar`（如 `dango-1.21.11-0.1.0.jar`）） |
 | `run/` | `gradlew runClient` 的开发客户端目录（日志、存档、`config/dango/config.json`） |
 | `.idea/`、`.vscode/` | IDE 配置 |
 | `docs/DEV_LOCAL.md` | 个人本地开发笔记（环境路径、参考项目位置等），模板见 `docs/DEV_LOCAL.template.md` |

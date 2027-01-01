@@ -81,7 +81,7 @@ dependencies {
 
     // 方式 A（推荐）：先在 Dango 仓库执行 `gradlew publishToMavenLocal`
     modCompileOnly "dev.dango:dango:0.1.0"
-    // 方式 B：把 build/libs/dango-0.1.0.jar 放到 libs/ 下（不要 include）
+    // 方式 B：把 build/libs/dango-1.21.11-0.1.0.jar 放到 libs/ 下（不要 include）
     // modCompileOnly files("libs/dango-0.1.0.jar")
 
     // 插件不需要 Fabric API 时可以不加；需要时与 Dango 使用同一版本
@@ -199,7 +199,7 @@ public final class MyAutoEatModule extends Module {
 
 ## 3. 联调步骤
 
-1. 在 `Dango` 仓库执行 `gradlew publishToMavenLocal`（或复制 `build/libs/dango-0.1.0.jar` 到插件工程的 `libs/`）；
+1. 在 `Dango` 仓库执行 `gradlew publishToMavenLocal`（或复制 `build/libs/dango-1.21.11-0.1.0.jar` 到插件工程的 `libs/`）；
 2. 插件工程 `gradlew build`，得到 `build/libs/myaddon-0.1.0.jar`；
 3. 把 **Dango 的 jar + 插件的 jar** 一起放进 `mods`（开发环境则是 `run/mods/`），启动游戏；
 4. 日志里应出现 `Registered addon 'myaddon' v0.1.0` 以及 `Dango ready — N addons, ...`；
