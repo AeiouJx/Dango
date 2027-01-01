@@ -6,8 +6,10 @@ plugins {
 version = project.mod_version
 group = project.maven_group
 
+// 产物命名：dango-<minecraft_version>-<mod_version>.jar（如 dango-1.21.11-0.1.0.jar），
+// 多个 Minecraft 版本分支并行发布时文件名不会冲突；maven 发布坐标仍为 dev.dango:dango:<mod_version>。
 base {
-    archivesName = project.archives_base_name
+    archivesName = "${project.archives_base_name}-${project.minecraft_version}"
 }
 
 repositories {
@@ -30,7 +32,7 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
 
     // 后续接入其他客户端模组（Baritone / Litematica / Xaero 等）时，统一用 modCompileOnly + 本地 libs/ 或 maven，
-    // 参考 docs/development.md「可选依赖与联动」一节。
+    // 参考 docs/wiki/Development.md「可选依赖与联动」一节。
 }
 
 test {
