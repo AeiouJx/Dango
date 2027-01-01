@@ -1,0 +1,43 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+out/
+
+# Run directory (Loom)
+run/
+run-*/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / temp
+*.log
+logs/
+
+# 个人本地开发文档（模板见 docs/DEV_LOCAL.template.md）
+/docs/DEV_LOCAL.md
+/docs/local/
+
+# 本地凭据与账号相关（禁止入库）
+.env
+.env.*
+*.session
+accounts*.json
+launcher_accounts.json
+usercache.json
+authlib-injector*
+secrets/
+crash-reports/
