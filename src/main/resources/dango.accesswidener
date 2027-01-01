@@ -1,0 +1,4 @@
+accessWidener v2 named
+
+# 需要访问 Minecraft 私有成员时在这里声明，例如：
+# accessible field net/minecraft/client/option/GameOptions gamma D

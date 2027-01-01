@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "dango",
+  "version": "${version}",
+  "name": "Dango",
+  "description": "Dango — a modular Fabric utility client for anarchy servers such as 2b2t.org.",
+  "authors": [
+    "Dango"
+  ],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.dango.DangoClient"
+    ]
+  },
+  "accessWidener": "dango.accesswidener",
+  "mixins": [
+    "dango.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
