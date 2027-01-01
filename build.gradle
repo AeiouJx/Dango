@@ -25,8 +25,19 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
+    // 单元测试（纯 JVM，不启动游戏）
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+
     // 后续接入其他客户端模组（Baritone / Litematica / Xaero 等）时，统一用 modCompileOnly + 本地 libs/ 或 maven，
     // 参考 docs/development.md「可选依赖与联动」一节。
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
 }
 
 processResources {
