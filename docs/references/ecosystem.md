@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | RustClientCore | 1.21.11（Yarn build.6、Fabric API `0.140.0+1.21.11`、Loom `1.17-SNAPSHOT`、Gradle 9.6.1） | 小型自研客户端，包结构 `listener/messenger/mixin/renderer/screen/task/utils` 简洁，适合看"最小客户端"如何分层；同版本可参考其 Yarn 用法 |
 | RustElytraClient | 1.21.11（Loom `1.17-SNAPSHOT`） | 专注鞘翅飞行的客户端，可作为"单一功能做到极致"的样本；鞘翅相关模块的参考 |
-| LPCTools | `minecraft_version=26.3`（Loom `1.18-SNAPSHOT`、Gradle 9.7.1、插件 id `net.fabricmc.fabric-loom`） | 面向最新版本的工具模组；提前展示 26.x 工具链（新插件 id、更新 Loom），`docs/version-upgrade.md` 的对照样本 |
+| LPCTools | `minecraft_version=26.3`（Loom `1.18-SNAPSHOT`、Gradle 9.7.1、插件 id `net.fabricmc.fabric-loom`） | 面向最新版本的工具模组；提前展示 26.x 工具链（新插件 id、更新 Loom），`docs/wiki/Version-Upgrade.md` 的对照样本 |
 
 ## 2. 客户端插件（附加模组）样本
 
@@ -33,7 +33,7 @@
 | Xaero 系列（WorldMap / MiniMap / XaeroPlus） | 运行期可选模组 | 路径点、地图数据 | SlimefunHelper `stubs/xaero` 与 README 推荐列表 |
 | JsMacros | 运行期可选模组 | 脚本扩展 | SlimefunHelper `stubs` + README 注入说明 |
 | Fabric API | maven | 生命周期事件等 | 各客户端 gradle |
-| Meteor Addon 模板 | 参考 Meteor Client 的 `addons/` 与 `build.gradle.kts` 中 `maven-publish` | 独立插件工程模板 | Dango 的 `docs/plugin-api.md` 已给出对应模板 |
+| Meteor Addon 模板 | 参考 Meteor Client 的 `addons/` 与 `build.gradle.kts` 中 `maven-publish` | 独立插件工程模板 | Dango 的 `docs/wiki/Plugin-API.md` 已给出对应模板 |
 
 ## 4. 登记模板（新增项目时复制）
 

@@ -143,7 +143,7 @@ onActivate() ──► tick() 每 tick ──► onDeactivate()
 - 加载顺序：`CoreAddon` → 外部插件（Loader 顺序）；单个插件 `init` 抛异常只记录错误；
 - 语言命名空间自动包含所有插件 id（`assets/<插件id>/lang/*.json`）。
 
-详见 [plugin-api.md](plugin-api.md)。
+详见 [Plugin-API.md](Plugin-API.md)。
 
 ## 10. Mixin 一览
 

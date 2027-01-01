@@ -21,7 +21,7 @@ src/main/resources/             两个 mixin 配置（slimefunhelper.mixins.json
 
 ## 值得借鉴
 
-1. **可选第三方模组的"桩类"方案**：把需要的 JsMacros、ViaFabricPlus、Xaero、Litematica、Baritone、Meteor 类型写成编译期空壳放在独立 `stubs` sourceSet，`compileOnly` 参与编译、**不**进运行时，真正的调用通过反射/桥接完成。这样即使玩家没装这些模组也能编译、能运行，且切换版本时只需要更新桩类签名。Dango 的 `docs/development.md` 第 9 节已把这一方案列为联动首选之一。
+1. **可选第三方模组的"桩类"方案**：把需要的 JsMacros、ViaFabricPlus、Xaero、Litematica、Baritone、Meteor 类型写成编译期空壳放在独立 `stubs` sourceSet，`compileOnly` 参与编译、**不**进运行时，真正的调用通过反射/桥接完成。这样即使玩家没装这些模组也能编译、能运行，且切换版本时只需要更新桩类签名。Dango 的 `docs/wiki/Development.md` 第 9 节已把这一方案列为联动首选之一。
 2. **按玩法域而不是按"技术类型"组织模块**：`mine/chat/combat/inv/move/interact/slimefun/task` 等目录名直接对应玩家心智，便于大型项目分工；Dango 的 `Category` 是面向界面展示的，模块目录可以再按领域细分。
 3. **命令与配置的玩家友好设计**：`!!openmenu`、`!!config save/load`、`.nbt` 配置的导入导出、Tab 补全；Dango 后续可以加 `.config save/load` 与点击聊天消息执行命令。
 4. **双 Mixin 配置拆分**：核心钩子（`required=true`）与可选/低优先级钩子分文件管理，便于排错；Dango 现在只有 5 个 Mixin，等数量上去后可以按模块分文件（例如 `dango.mixins.render.json`）。
