@@ -18,7 +18,7 @@
 ```powershell
 $env:JAVA_HOME = "<JDK21_HOME>"    # 指向 JDK 21 安装目录
 .\gradlew.bat test         # 只跑 JUnit 单元测试
-.\gradlew.bat build        # 测试 + 编译 + 打包 build/libs/dango-<version>.jar
+.\gradlew.bat build        # 测试 + 编译 + 打包 build/libs/dango-1.21.11-<version>.jar
 .\gradlew.bat runClient    # 启动开发客户端（run/ 目录）
 .\gradlew.bat clean build
 ```
