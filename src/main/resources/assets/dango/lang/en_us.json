@@ -24,6 +24,12 @@
   "dango.hud.ping.format": "Ping: %d ms",
   "dango.hud.editor.hint": "Drag to move  ·  Click the corner box to toggle  ·  ESC to save",
 
+  "dango.title.notice.title": "Healthy Gaming Notice",
+  "dango.title.notice.line1": "Reject harmful games and pirated games.",
+  "dango.title.notice.line2": "Protect yourself and beware of scams.",
+  "dango.title.notice.line3": "Moderate gaming sharpens the mind; obsession harms the body.",
+  "dango.title.notice.line4": "Manage your time well and enjoy a healthy life.",
+
   "dango.direction.north": "north",
   "dango.direction.south": "south",
   "dango.direction.east": "east",

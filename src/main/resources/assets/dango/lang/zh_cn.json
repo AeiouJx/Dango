@@ -24,6 +24,12 @@
   "dango.hud.ping.format": "延迟：%d ms",
   "dango.hud.editor.hint": "拖动移动 · 点左上角方块开关 · ESC 保存退出",
 
+  "dango.title.notice.title": "健康游戏忠告",
+  "dango.title.notice.line1": "抵制不良游戏，拒绝盗版游戏。",
+  "dango.title.notice.line2": "注意自我保护，谨防受骗上当。",
+  "dango.title.notice.line3": "适度游戏益脑，沉迷游戏伤身。",
+  "dango.title.notice.line4": "合理安排时间，享受健康生活。",
+
   "dango.direction.north": "北",
   "dango.direction.south": "南",
   "dango.direction.east": "东",
